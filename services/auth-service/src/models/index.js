@@ -1,3 +1,4 @@
+const EventInbox = require("./event-inbox.model");
 const RefreshToken = require("./refresh-token.model");
 const Invitation = require("./invitation.model");
 const { sequelize } = require("../config/database");
@@ -154,5 +155,6 @@ module.exports = {
     AuthAuditLog,
     Invitation,
     Session,
-    RefreshToken
+    RefreshToken,
+    EventInbox
 };
