@@ -6,13 +6,33 @@ const validate = require("../../middlewares/validate.middleware");
 
 const { loginSchema } = require("../../validators/auth.validator");
 
-// Controller will be implemented in our login lesson.
-const authController = require("../../controllers/auth.controller");
+const invitationController = require("../../controllers/invitation.controller");
+
+const { activateAccountSchema } = require("../../validators/invitation.validator");
+
+const { login , getCurrentUser } = require("../../controllers/auth.controller");
+
+const { loginRateLimiter } = require("../../middlewares/auth-rate-limit.middleware");
+
+const { authenticate } = require("../../middlewares/authenticate.middleware");
+
+router.post(
+  "/activate-account",
+  validate(activateAccountSchema),
+  invitationController.activateAccount
+)
 
 router.post(
   "/login",
+  loginRateLimiter,
   validate(loginSchema),
-  authController.login
-);
+  login
+)
+
+router.get(
+  "/me",
+  authenticate,
+  getCurrentUser
+)
 
 module.exports = router;

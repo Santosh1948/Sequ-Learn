@@ -31,7 +31,7 @@ const User = sequelize.define('User', {
 
     passwordHash: {
         type: DataTypes.STRING(255),
-        allowNull: false,
+        allowNull: true,
         field: 'password_hash',
     },
 

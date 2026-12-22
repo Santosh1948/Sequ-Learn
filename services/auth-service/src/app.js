@@ -48,12 +48,19 @@ if (process.env.NODE_ENV === 'development') {
      app.use(morgan('dev'));
 }
 
-app.use(
-     cors({
-          origin: process.env.CLIENT_ORIGIN,
-          credentials: true,
-     })
-)
+app.use(cors({
+    origin: process.env.CLIENT_ORIGIN,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: [
+        "Content-Type",
+        "Authorization",
+        "X-CSRF-Token"
+    ]
+}));
+
+
+app.use('/api', routes);
 
 app.use(notFound);
 
