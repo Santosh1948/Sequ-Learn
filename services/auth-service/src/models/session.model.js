@@ -69,7 +69,13 @@ const Session = sequelize.define(
       type: DataTypes.STRING(100),
       allowNull: true,
       field: "revocation_reason"
-    }
+    },
+
+    csrfTokenHash: {
+    type: DataTypes.STRING(64),
+    allowNull: true,
+    field: "csrf_token_hash"
+},
   },
   {
     sequelize,

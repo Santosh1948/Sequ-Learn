@@ -1,3 +1,7 @@
+const {
+    REFRESH_TOKEN_TTL_MS
+} = require("./refresh-token.config");
+
 const isProduction = process.env.NODE_ENV === "production";
 
 const sameSite = (
@@ -16,12 +20,6 @@ if(sameSite === "none" && !secure){
     throw new Error("SameSite=None requires Secure=true");
 };
 
-if(
-    !Number.isInteger(refreshTokenTtlDays) || refreshTokenTtlDays <= 0
-){
-    throw new Error("REFRES_TOKEN_TTL_DAYS must be a positive integer");
-}
-
 const commonCookieOptions = {
     httpOnly: true,
     secure,
@@ -34,7 +32,7 @@ const commonCookieOptions = {
 
 const refreshCookieOptions = {
     ...commonCookieOptions,
-    maxAge: refreshTokenTtlDays * 24 * 60 * 60 * 1000
+    maxAge: REFRESH_TOKEN_TTL_MS
 };
 
 const clearRefreshCookieOptions = {

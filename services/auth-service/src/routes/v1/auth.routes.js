@@ -16,6 +16,20 @@ const { loginRateLimiter } = require("../../middlewares/auth-rate-limit.middlewa
 
 const { authenticate } = require("../../middlewares/authenticate.middleware");
 
+const { refreshAccessToken } = require("../../controllers/auth.controller");
+
+const { logout, logoutAll } = require("../../controllers/auth.controller");
+
+const { authorize, requirePlatformRole } = require("../../middlewares/authorize.middleware");
+
+const {
+    changePassword
+} = require("../../controllers/password.controller");
+
+const {
+    changePasswordSchema
+} = require("../../validators/password.validator");
+
 router.post(
   "/activate-account",
   validate(activateAccountSchema),
@@ -34,5 +48,65 @@ router.get(
   authenticate,
   getCurrentUser
 )
+
+router.post(
+  "/refresh", 
+  refreshAccessToken
+);
+
+router.post(
+    "/logout",
+    authenticate,
+    logout
+);
+
+router.post(
+    "/logout-all",
+    authenticate,
+    logoutAll
+);
+
+router.patch(
+    "/change-password",
+    authenticate,
+    validate(changePasswordSchema, "body"),
+    changePassword
+);
+
+if (process.env.NODE_ENV === "development") {
+
+    router.get(
+        "/rbac-test",
+        authenticate,
+        authorize("roles.permissions.read"),
+        (req, res) => {
+            return res.status(200).json({
+                success: true,
+                message: "RBAC authorization successful.",
+                data: {
+                    userId: req.auth.userId,
+                    roles: req.authz.roles.map(
+                        role => role.code
+                    ),
+                    permissions: req.authz.permissionKeys
+                }
+            });
+        }
+    );
+
+    router.patch(
+        "/rbac-test/platform-policy",
+        authenticate,
+        requirePlatformRole("SUPER_ADMIN"),
+        authorize("roles.permissions.update"),
+        (req, res) => {
+            return res.status(200).json({
+                success: true,
+                message: "Platform permission policy access granted."
+            });
+        }
+    );
+
+}
 
 module.exports = router;

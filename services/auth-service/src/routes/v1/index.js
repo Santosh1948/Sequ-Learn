@@ -4,6 +4,12 @@ const router = express.Router();
 
 router.use("/auth", require("./auth.routes"));
 
+const roleRoutes = require("./role.routes");
+
+const permissionRoutes = require("./permission.routes");
+
+const userRoutes = require("./user.routes");
+
 router.get("/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -17,5 +23,11 @@ if (process.env.NODE_ENV === "development") {
         require("./cookie-debug.routes")
     );
 }
+
+router.use("/roles", roleRoutes);
+
+router.use("/permissions", permissionRoutes);
+
+router.use("/users", userRoutes);
 
 module.exports = router;

@@ -116,10 +116,15 @@ const login = async ({
         );
     }
 
-    const session = await createSession({
+    const {
+        session,
+        refreshToken,
+        csrfToken
+    } = await createSession({
         userId: user.id,
         ipAddress,
-        userAgent
+        userAgent,
+        expectedPasswordHash: user.passwordHash
     });
 
     const accessToken = generateAccessToken(
@@ -140,6 +145,9 @@ const login = async ({
             expiresAt: session.expiresAt
         },
         accessToken,
+        refreshToken,
+        csrfToken,
+        
         tokenType: "Bearer",
         expiresIn: 900
     };

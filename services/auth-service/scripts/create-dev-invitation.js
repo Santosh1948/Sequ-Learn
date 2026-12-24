@@ -1,7 +1,6 @@
 
 require("dotenv").config();
 
-const crypto = require("node:crypto");
 const readline = require("node:readline/promises");
 const Joi = require("joi");
 
@@ -94,11 +93,6 @@ const createDevelopmentInvitation = async () => {
     const rawToken = generateSecureToken(32);
     const tokenHash = hashToken(rawToken);
 
-    // Local placeholder IDs.
-    // Replace these with real service-owned IDs during integration.
-    const organizationId = crypto.randomUUID();
-    const employeeId = crypto.randomUUID();
-
     const now = new Date();
 
     // Invitation expiration: 24 hours
@@ -125,8 +119,8 @@ const createDevelopmentInvitation = async () => {
     const invitation = await Invitation.create(
       {
         userId: user.id,
-        organizationId,
-        employeeId,
+        organizationId: null,
+        employeeId: null,
         invitationType: INVITATION_TYPE.ACCOUNT_ACTIVATION,
         invitedByUserId: null,
         tokenHash,
