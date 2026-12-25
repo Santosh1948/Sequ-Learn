@@ -14,6 +14,21 @@ const loginRateLimiter = rateLimit({
     }
 });
 
+const forgotPasswordRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    limit: 5,                 // Maximum 5 requests per IP
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    statusCode: 429,
+
+    message: {
+        success: false,
+        message: "Too many password reset requests. Please try again later.",
+        code: "FORGOT_PASSWORD_RATE_LIMIT_EXCEEDED"
+    }
+});
+
 module.exports = {
-    loginRateLimiter
+    loginRateLimiter,
+    forgotPasswordRateLimiter
 };

@@ -2,15 +2,21 @@ require("dotenv").config();
 
 const app = require("./src/app");
 
-const { connectDB }= require("./src/config/database");
+const { connectDB, closeDB } = require("./src/config/database");
 
-const port = process.env.PORT;
+const { connectRedis, closeRedis } = require("./src/config/redis");
+
+const port = Number(process.env.PORT);
+
+let server;
+let isShuttingDown = false;
 
 const startServer = async() => {
     try {
         await connectDB();
 
-        app.listen(port, () => {
+        await connectRedis();
+        server = app.listen(port, () => {
             console.log(`Auth service is running on port ${port}`);
         });
     } catch (error) {
@@ -18,5 +24,33 @@ const startServer = async() => {
         process.exit(1);
     }
 }
+
+const gracefulShutdown = async (signal) => {
+    if (isShuttingDown) return;
+    isShuttingDown = true;
+
+    console.log(`${signal} received. Shutting down...`);
+
+    try {
+        if (server) {
+            await new Promise((resolve, reject) => {
+                server.close((error) => (error ? reject(error) : resolve()));
+                server.closeIdleConnections?.();
+            });
+        }
+
+        await closeRedis();
+        await closeDB();
+
+        console.log("Auth Service shutdown complete.");
+        process.exit(0);
+    } catch (error) {
+        console.error("Shutdown failed:", error.message);
+        process.exit(1);
+    }
+};
+
+process.on("SIGINT", () => gracefulShutdown("SIGINT"));
+process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
 
 startServer();

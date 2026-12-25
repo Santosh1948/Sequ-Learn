@@ -1,0 +1,6 @@
+const OTP_PURPOSE = Object.freeze({
+    PASSWORD_RESET: "PASSWORD_RESET",
+    EMAIL_VERIFICATION: "EMAIL_VERIFICATION"
+});
+
+module.exports = OTP_PURPOSE;

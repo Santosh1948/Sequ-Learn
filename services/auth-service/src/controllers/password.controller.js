@@ -1,4 +1,5 @@
 const passwordService = require("../services/password.service");
+const passwordResetService = require("../services/password-reset.service");
 
 const {
     REFRESH_COOKIE_NAME,
@@ -37,6 +38,27 @@ const changePassword = async (req, res, next) => {
     }
 };
 
+const forgotPassword = async (req, res, next) => {
+    try {
+        const { email } = req.validated.body;
+
+        await passwordResetService.requestPasswordReset({
+            email,
+            ipAddress: req.ip
+        });
+
+        return res.status(202).json({
+            success: true,
+            message:
+                "If an eligible account exists, password reset instructions will be provided."
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
-    changePassword
+    changePassword,
+    forgotPassword
 };

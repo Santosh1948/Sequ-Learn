@@ -12,7 +12,8 @@
     "db:seed:undo": "sequelize-cli db:seed:undo",
     "db:seed:undo:all": "sequelize-cli db:seed:undo:all",
     "bootstrap:super-admin": "node scripts/bootstrap-super-admin.js",
-    "dev:invite": "node scripts/create-dev-invitation.js"
+    "dev:invite": "node scripts/create-dev-invitation.js",
+    "test:redis-otp": "node scripts/test-redis-otp.js"
   },
   "keywords": [],
   "author": "",
@@ -31,6 +32,7 @@
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.12.1",
     "mysql2": "^3.27.0",
+    "redis": "^6.4.0",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {

@@ -12,7 +12,10 @@ const { activateAccountSchema } = require("../../validators/invitation.validator
 
 const { login , getCurrentUser } = require("../../controllers/auth.controller");
 
-const { loginRateLimiter } = require("../../middlewares/auth-rate-limit.middleware");
+const {
+    loginRateLimiter,
+    forgotPasswordRateLimiter
+} = require("../../middlewares/auth-rate-limit.middleware");
 
 const { authenticate } = require("../../middlewares/authenticate.middleware");
 
@@ -22,12 +25,11 @@ const { logout, logoutAll } = require("../../controllers/auth.controller");
 
 const { authorize, requirePlatformRole } = require("../../middlewares/authorize.middleware");
 
-const {
-    changePassword
-} = require("../../controllers/password.controller");
+const { changePassword , forgotPassword } = require("../../controllers/password.controller");
 
 const {
-    changePasswordSchema
+    changePasswordSchema,
+    forgotPasswordSchema
 } = require("../../validators/password.validator");
 
 router.post(
@@ -71,6 +73,13 @@ router.patch(
     authenticate,
     validate(changePasswordSchema, "body"),
     changePassword
+);
+
+router.post(
+    "/forgot-password",
+    forgotPasswordRateLimiter,
+    validate(forgotPasswordSchema, "body"),
+    forgotPassword
 );
 
 if (process.env.NODE_ENV === "development") {

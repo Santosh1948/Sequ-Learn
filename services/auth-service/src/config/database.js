@@ -35,8 +35,14 @@ const connectDB = async () => {
     }   
 };
 
+const closeDB = async () => {
+    await sequelize.close();
+    console.log('Database connection closed.');
+};
+
 module.exports = {
     sequelize,
     connectDB,
+    closeDB,
 };
     
