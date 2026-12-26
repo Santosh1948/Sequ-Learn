@@ -45,8 +45,8 @@ if(!Number.isInteger(RATE_LIMIT_MAX_REQUESTS) || RATE_LIMIT_MAX_REQUESTS <= 0) {
 module.exports = {
     NODE_ENV:process.env.NODE_ENV,
     PORT:process.env.PORT,
-    // FRONTEND_URL:process.env.FRONTEND_URL,
-    // AUTH_SERVICE_URL:process.env.AUTH_SERVICE_URL,
+    FRONTEND_URL:process.env.FRONTEND_URL,
+    AUTH_SERVICE_URL:process.env.AUTH_SERVICE_URL,
     // EMPLOYEE_SERVICE_URL:process.env.EMPLOYEE_SERVICE_URL,
     // ORGANIZATION_SERVICE_URL:process.env.ORGANIZATION_SERVICE_URL,
     // REQUEST_TIMEOUT_MS

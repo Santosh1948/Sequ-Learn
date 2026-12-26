@@ -6,18 +6,25 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "db:migrate": "sequelize-cli db:migrate",
-    "db:migrate:undo": "sequelize-cli db:migrate:undo"  
+    "db:migrate:undo": "sequelize-cli db:migrate:undo",
+    "test:smtp": "node -r dotenv/config scripts/test-smtp.js",
+    "test:send-email": "node -r dotenv/config scripts/send-test-email.js",
+    "worker:email": "node -r dotenv/config src/workers/email.worker.js",
+    "test:publish-email-job": "node -r dotenv/config scripts/publish-test-email-job.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "amqplib": "^2.4.5",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^9.0.0",
+    "joi": "^18.3.2",
     "morgan": "^1.12.1",
     "mysql2": "^3.27.0",
+    "nodemailer": "^11.2.0",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
