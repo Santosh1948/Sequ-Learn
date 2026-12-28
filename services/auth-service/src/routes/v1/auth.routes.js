@@ -32,6 +32,24 @@ const {
     forgotPasswordSchema
 } = require("../../validators/password.validator");
 
+const emailVerificationController = require(
+    "../../controllers/email-verification.controller"
+);
+
+const {
+    requestEmailVerificationSchema,
+    verifyEmailOtpSchema
+} = require("../../validators/email-verification.validator");
+
+const passwordResetController = require(
+    "../../controllers/password-reset.controller"
+);
+
+const {
+    requestPasswordResetSchema,
+    resetPasswordSchema
+} = require("../../validators/password-reset.validator");
+
 router.post(
   "/activate-account",
   validate(activateAccountSchema),
@@ -78,8 +96,29 @@ router.patch(
 router.post(
     "/forgot-password",
     forgotPasswordRateLimiter,
-    validate(forgotPasswordSchema, "body"),
-    forgotPassword
+    validate(requestPasswordResetSchema, "body"),
+    passwordResetController.requestPasswordReset
+);
+
+router.post(
+    "/reset-password",
+    forgotPasswordRateLimiter,
+    validate(resetPasswordSchema, "body"),
+    passwordResetController.resetPassword
+);
+
+router.post(
+    "/email-verification/request",
+    forgotPasswordRateLimiter,
+    validate(requestEmailVerificationSchema, "body"),
+    emailVerificationController.requestEmailVerification
+);
+
+router.post(
+    "/email-verification/verify",
+    forgotPasswordRateLimiter,
+    validate(verifyEmailOtpSchema, "body"),
+    emailVerificationController.verifyEmailOtp
 );
 
 if (process.env.NODE_ENV === "development") {

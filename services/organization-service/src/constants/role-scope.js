@@ -1,0 +1,7 @@
+const ROLE_SCOPE = Object.freeze({
+  ORGANIZATION: "ORGANIZATION",
+  BRANCH: "BRANCH",
+  DEPARTMENT: "DEPARTMENT",
+});
+
+module.exports = ROLE_SCOPE;

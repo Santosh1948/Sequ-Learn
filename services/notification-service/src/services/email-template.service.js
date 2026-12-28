@@ -10,6 +10,10 @@ const {
     renderEmailVerificationTemplate
 } = require("../templates/email-verification.template");
 
+const createOrganizationInvitationTemplate = require(
+    "../templates/organization-invitation.template"
+);
+
 const templates = {
     "password-reset": {
         notificationType: "PASSWORD_RESET",
@@ -24,6 +28,11 @@ const templates = {
     "email-verification": {
         notificationType: "EMAIL_VERIFICATION",
         render: renderEmailVerificationTemplate
+    },
+
+    "organization-invitation": {
+        notificationType: "ORGANIZATION_INVITATION",
+        render: createOrganizationInvitationTemplate
     }
 };
 

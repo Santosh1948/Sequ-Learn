@@ -3,7 +3,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 
 const routes = require("./routes");
-const createAuthProxy = require("./routes/auth.proxy");
+const registerServiceProxies = require("./proxies/register-service-proxies");
 
 const requestIdMiddleware =
     require("./middlewares/requst-id.middleware");
@@ -22,7 +22,16 @@ app.disable("x-powered-by");
 // 1. Security headers.
 app.use(helmet());
 
-// 2. CORS configuration.
+// 2. Request ID first.
+app.use(requestIdMiddleware);
+
+// 3. Rate limiting.
+app.use("/api", generalApiLimiter);
+
+// 4. Request logging.
+app.use(requestLogger);
+
+// 5. CORS configuration.
 app.use(cors({
     origin: env.FRONTEND_URL,
     credentials: true,
@@ -45,43 +54,17 @@ app.use(cors({
     ]
 }));
 
-// 3. Request ID first.
-app.use(requestIdMiddleware);
+// 6. Service proxies (before body parsers so bodies stream unmodified).
+registerServiceProxies(app);
 
-// 4. Request logging.
-app.use(requestLogger);
+// 7. Body parsers for Gateway-owned routes.
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// 5. General API rate limiter.
-app.use("/api", generalApiLimiter);
-
-// 6. Auth Service proxy routes.
-app.use(
-    "/api/v1/auth",
-    createAuthProxy("/api/v1/auth")
-);
-
-// User management APIs.
-app.use(
-    "/api/v1/users",
-    createAuthProxy("/api/v1/users")
-);
-
-// Role management APIs.
-app.use(
-    "/api/v1/roles",
-    createAuthProxy("/api/v1/roles")
-);
-
-// Permission management APIs.
-app.use(
-    "/api/v1/permissions",
-    createAuthProxy("/api/v1/permissions")
-);
-
-// 7. Existing routes.
+// 8. Gateway-owned routes.
 app.use("/", routes);
 
-// 8. Handle unknown endpoints.
+// 9. Handle unknown endpoints.
 app.use((req, res) => {
 
     return res.status(404).json({
@@ -91,7 +74,7 @@ app.use((req, res) => {
     });
 });
 
-// Global error handler.
+// 10. Global error handler.
 app.use((err, req, res, next) => {
 
     console.error({

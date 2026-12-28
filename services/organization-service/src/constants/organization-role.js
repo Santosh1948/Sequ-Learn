@@ -1,0 +1,9 @@
+const ORGANIZATION_ROLE = Object.freeze({
+  ORG_ADMIN: "ORG_ADMIN",
+  BRANCH_ADMIN: "BRANCH_ADMIN",
+  HR: "HR",
+  MANAGER: "MANAGER",
+  EMPLOYEE: "EMPLOYEE",
+});
+
+module.exports = ORGANIZATION_ROLE;

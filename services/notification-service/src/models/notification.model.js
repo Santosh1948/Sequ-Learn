@@ -29,7 +29,8 @@ const Notification = sequelize.define(
             type: DataTypes.ENUM(
                 "ACCOUNT_ACTIVATION",
                 "PASSWORD_RESET",
-                "EMAIL_VERIFICATION"
+                "EMAIL_VERIFICATION",
+                "ORGANIZATION_INVITATION"
             ),
             allowNull: false,
             field: "notification_type"

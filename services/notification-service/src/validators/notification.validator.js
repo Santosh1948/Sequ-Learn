@@ -26,6 +26,30 @@ const activationTemplateDataSchema = Joi.object({
         .default(24)
 }).unknown(false);
 
+const organizationInvitationTemplateDataSchema = Joi.object({
+    organizationName: Joi.string()
+        .max(150)
+        .required(),
+
+    roleCode: Joi.string()
+        .valid(
+            "ORG_ADMIN",
+            "BRANCH_ADMIN",
+            "HR",
+            "MANAGER",
+            "EMPLOYEE"
+        )
+        .required(),
+
+    invitationUrl: Joi.string()
+        .uri({ scheme: ["http", "https"] })
+        .required(),
+
+    expiresAt: Joi.date()
+        .iso()
+        .required()
+}).unknown(false);
+
 const createNotificationSchema = Joi.object({
     idempotencyKey: Joi.string()
         .trim()
@@ -34,14 +58,15 @@ const createNotificationSchema = Joi.object({
         .required(),
 
     sourceService: Joi.string()
-        .valid("auth-service")
+        .valid("auth-service", "organization-service")
         .required(),
 
     notificationType: Joi.string()
         .valid(
             "ACCOUNT_ACTIVATION",
             "PASSWORD_RESET",
-            "EMAIL_VERIFICATION"
+            "EMAIL_VERIFICATION",
+            "ORGANIZATION_INVITATION"
         )
         .required(),
 
@@ -62,7 +87,8 @@ const createNotificationSchema = Joi.object({
         .valid(
             "password-reset",
             "account-activation",
-            "email-verification"
+            "email-verification",
+            "organization-invitation"
         )
         .required(),
 
@@ -80,6 +106,10 @@ const createNotificationSchema = Joi.object({
                 {
                     is: "account-activation",
                     then: activationTemplateDataSchema
+                },
+                {
+                    is: "organization-invitation",
+                    then: organizationInvitationTemplateDataSchema
                 }
             ],
             otherwise: Joi.forbidden()

@@ -7,6 +7,7 @@ const session = require('express-session');
 
 
 const routes = require('./routes');
+const internalAuthRoutes = require('./routes/v1/internal-auth.routes');
 
 const notFound = require('./middlewares/not-found.middleware');
 const errorHandler = require('./middlewares/error.middleware');
@@ -61,6 +62,8 @@ app.use(cors({
 
 
 app.use('/api', routes);
+
+app.use('/internal/v1/auth', internalAuthRoutes);
 
 app.use(notFound);
 

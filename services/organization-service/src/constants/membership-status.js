@@ -1,0 +1,7 @@
+const MEMBERSHIP_STATUS = Object.freeze({
+  ACTIVE: "ACTIVE",
+  SUSPENDED: "SUSPENDED",
+  REMOVED: "REMOVED",
+});
+
+module.exports = MEMBERSHIP_STATUS;
